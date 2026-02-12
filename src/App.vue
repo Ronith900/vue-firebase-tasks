@@ -7,16 +7,22 @@ import LoginButton from "./components/LoginButton.vue";
 import Dashboard from "./components/Dashboard.vue";
 
 const user = ref(null);
+const authReady = ref(false);
 
 onMounted(() => {
   onAuthStateChanged(auth, (u) => {
     user.value = u;
-    console.log("user", user.value);
+    authReady.value = true;
   });
 });
 </script>
 
 <template>
-  <LoginButton :user="user" />
-  <Dashboard v-if="user" :user="user" />
+  <div v-if="!authReady" class="fullPageSpinner">
+    <div class="spinner"></div>
+  </div>
+  <div v-else>
+    <LoginButton :user="user" />
+    <Dashboard v-if="user" :user="user" />
+  </div>
 </template>

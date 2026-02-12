@@ -45,35 +45,3 @@ async function submit() {
     </button>
   </div>
 </template>
-
-<style scoped>
-.topForm {
-  display: flex;
-  gap: 10px;
-  justify-content: center; /* top middle */
-  align-items: center;
-  margin: 20px 0;
-}
-
-.taskInput {
-  width: min(520px, 70vw);
-  padding: 12px 14px;
-  border: 1px solid #ddd;
-  border-radius: 10px;
-  font-size: 16px;
-  outline: none;
-}
-
-.taskBtn {
-  padding: 12px 16px;
-  border-radius: 10px;
-  border: none;
-  cursor: pointer;
-  font-weight: 600;
-}
-
-.taskBtn:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-</style>
